@@ -23,7 +23,7 @@
 | **P5** | **Speed（热路径性能）** | 热循环内重复编译正则/序列化配置、大对象无意义深拷贝、缺少必要索引的全表扫描（非热路径微秒级差异仅作次要建议） |
 | **P6** | **Lean（精简与复用）** | 未被调用的死代码与预留配置、重复手搓仓内 `pkg/util/*x` 或 `common/utils/*x` 已有工具、标准库几行能搞定却引入新三方依赖、多职责混杂的大函数（按职责拆分，严禁仅按行数硬拆空壳小函数） |
 
-> **框架契约保护门禁**：评估 `Lean` 时必须尊重项目既有架构规范（如 `go-zero` 的 `Handler -> Logic -> SvcCtx -> Model`、`Hyperf` 的 `Controller -> DTO -> Service -> Repository`、`FastAPI` 的 Pydantic Schema），严禁将框架标准分层误判为“冗余透传”。
+> **框架契约保护与注释完备门禁**：评估 `Lean` 时必须尊重项目既有架构规范（如 `go-zero` 的 `Handler -> Logic -> SvcCtx -> Model`、`Hyperf` 四层、`FastAPI` Schema），严禁将标准分层误判为“冗余透传”；同时审查 `*.api` / `*.proto` 或 SQL DDL 变更时，凡新增/修改的出入参结构体具名字段缺失行尾中文含义及枚举/量纲注释，统一归入 `Should fix` 要求补齐。
 
 ---
 
